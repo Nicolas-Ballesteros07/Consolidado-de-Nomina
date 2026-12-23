@@ -1,0 +1,45 @@
+.empleado {
+  --azul: #0b1f3a;
+  --rojo: #c41e2e;
+  --gris: #eceef1;
+  --gris-borde: #d3d7de;
+  --gris-texto: #5b6270;
+  --blanco: #ffffff;
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  overflow: auto;
+  background: var(--gris);
+  color: var(--azul);
+}
+.empleado, .empleado * { box-sizing: border-box; }
+
+.empleado-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 18px 24px; background: var(--azul); color: var(--blanco); border-bottom: 5px solid var(--rojo); }
+.empleado-head a { color: var(--blanco); }
+.empleado h1 { margin: 0; font-size: 22px; }
+.empleado-content { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; max-width: 1000px; margin: 0 auto; padding: 24px 16px; }
+
+.empleado-card { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 24px; background: var(--blanco); border: 1px solid var(--gris-borde); border-radius: 12px; box-shadow: 0 2px 8px rgb(11 31 58 / 8%); }
+.empleado label { display: grid; gap: 6px; min-width: 0; font-size: 13px; color: var(--gris-texto); }
+.empleado .ancho { grid-column: 1 / -1; }
+.empleado input, .empleado select, .empleado textarea { width: 100%; min-width: 0; padding: 11px 12px; font-size: 16px; border: 1px solid var(--gris-borde); border-radius: 8px; background: var(--blanco); color: var(--azul); }
+.empleado textarea { font-family: inherit; resize: vertical; }
+.empleado button { padding: 12px 18px; font-size: 15px; font-weight: 600; background: var(--rojo); color: var(--blanco); border: 0; border-radius: 8px; cursor: pointer; }
+.empleado button:hover { filter: brightness(0.88); }
+.empleado .secundario { background: var(--blanco); color: var(--azul); border: 1px solid var(--azul); }
+.empleado :focus-visible { outline: 3px solid var(--rojo); outline-offset: 2px; }
+.empleado .nota { margin: 0; font-size: 13px; color: var(--gris-texto); }
+
+.carpetas { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+.carpetas a { padding: 18px; font-weight: 600; text-decoration: none; color: var(--azul); background: var(--blanco); border: 1px solid var(--gris-borde); border-radius: 10px; }
+
+.empleado .fecha { display: flex; align-items: flex-end; gap: 12px; }
+.empleado .total { margin: 0; }
+.empleado .tabla { overflow-x: auto; background: var(--blanco); border: 1px solid var(--gris-borde); border-radius: 10px; }
+.empleado table { width: 100%; margin: 0; border-collapse: collapse; font-size: 13px; }
+.empleado th { background: var(--azul); color: var(--blanco); }
+.empleado th, .empleado td { padding: 8px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--gris-borde); }
+
+@media (max-width: 480px) {
+  .empleado-card { grid-template-columns: 1fr; }
+}

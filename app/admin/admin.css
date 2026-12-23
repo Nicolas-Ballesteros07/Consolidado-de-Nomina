@@ -1,0 +1,48 @@
+.admin {
+  --azul: #0b1f3a;
+  --rojo: #c41e2e;
+  --gris: #eceef1;
+  --gris-borde: #d3d7de;
+  --gris-texto: #5b6270;
+  --blanco: #ffffff;
+  min-height: 100vh;
+  background: var(--gris);
+  color: var(--azul);
+}
+.admin * { box-sizing: border-box; }
+
+.admin header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 18px 24px; background: var(--azul); color: var(--blanco); border-bottom: 5px solid var(--rojo); }
+.admin h1 { margin: 0; font-size: 22px; }
+.admin h2 { margin: 0 0 8px; padding-left: 10px; font-size: 16px; border-left: 4px solid var(--rojo); }
+.admin nav { display: flex; align-items: center; gap: 16px; }
+.admin nav a { color: var(--blanco); }
+.admin .content { display: grid; gap: 20px; max-width: 1150px; margin: 0 auto; padding: 24px 16px; }
+.admin .card { min-width: 0; padding: 16px; background: var(--blanco); border: 1px solid var(--gris-borde); border-radius: 10px; box-shadow: 0 2px 8px rgb(11 31 58 / 8%); }
+
+.admin input, .admin select { width: 100%; padding: 10px; border: 1px solid var(--gris-borde); border-radius: 8px; background: var(--blanco); color: var(--azul); }
+.admin button { padding: 10px 18px; background: var(--rojo); color: var(--blanco); border: 0; border-radius: 8px; font-weight: 600; cursor: pointer; }
+.admin button:hover { filter: brightness(0.88); }
+.admin button.ghost { background: transparent; border: 1px solid var(--blanco); }
+.admin :focus-visible { outline: 3px solid var(--rojo); outline-offset: 2px; }
+
+.admin .filtros { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; }
+.admin .filtros label { flex: 1 1 160px; font-size: 13px; color: var(--gris-texto); }
+.admin .descargar { padding: 10px; color: var(--azul); font-weight: 600; }
+
+.admin .totales, .admin .nuevos { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.admin .totales .card { border-top: 4px solid var(--azul); }
+.admin .totales span { display: block; font-size: 13px; color: var(--gris-texto); }
+.admin .totales strong { font-size: 32px; }
+.admin .totales .extra { border-top-color: var(--rojo); }
+.admin .totales .extra strong { color: var(--rojo); }
+
+.admin .resumenes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 16px; }
+.admin .scroll { max-height: 300px; overflow: auto; }
+.admin table { margin: 0; }
+.admin th { position: sticky; top: 0; background: var(--azul); color: var(--blanco); font-size: 13px; }
+.admin tbody tr:nth-child(even) { background: var(--gris); }
+.admin td:not(:first-child), .admin th:not(:first-child) { text-align: right; }
+
+.admin .nuevos { align-items: start; }
+.admin .nuevos form { gap: 10px; }
+.admin .content.estrecho { max-width: 440px; padding-top: 8vh; }

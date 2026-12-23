@@ -1,0 +1,42 @@
+.login {
+  --azul: #0b1f3a;
+  --rojo: #c41e2e;
+  --gris: #eceef1;
+  --gris-borde: #d3d7de;
+  --gris-texto: #5b6270;
+  --blanco: #ffffff;
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  overflow: auto;
+  padding: 24px 16px;
+  background: var(--gris);
+  color: var(--azul);
+}
+.login, .login * { box-sizing: border-box; }
+
+.login-card { margin: auto; width: 100%; max-width: 400px; overflow: hidden; background: var(--blanco); border-radius: 14px; box-shadow: 0 12px 32px rgb(11 31 58 / 22%); }
+
+.login-head { padding: 24px; background: var(--azul); color: var(--blanco); text-align: center; border-bottom: 5px solid var(--rojo); }
+.login h1 { margin: 0; font-size: 22px; }
+.login-head p { margin: 6px 0 0; font-size: 13px; opacity: 0.8; }
+
+.login form { display: grid; gap: 16px; padding: 24px; }
+.login h2 { margin: 0; padding-left: 10px; font-size: 16px; border-left: 4px solid var(--rojo); }
+.login label { display: grid; gap: 6px; font-size: 13px; color: var(--gris-texto); }
+
+.login input:not([type="radio"]) { width: 100%; padding: 11px 12px; font-size: 16px; border: 1px solid var(--gris-borde); border-radius: 8px; background: var(--blanco); color: var(--azul); }
+.login button { padding: 12px 18px; font-size: 15px; font-weight: 600; background: var(--rojo); color: var(--blanco); border: 0; border-radius: 8px; cursor: pointer; }
+.login button:hover { filter: brightness(0.88); }
+.login :focus-visible { outline: 3px solid var(--rojo); outline-offset: 2px; }
+
+.login-error { margin: 0; padding: 10px 12px; font-size: 13px; color: var(--rojo); background: rgb(196 30 46 / 8%); border-radius: 8px; }
+
+.login-roles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.login-roles legend { margin-bottom: 6px; padding: 0; font-size: 13px; color: var(--gris-texto); }
+.login .login-roles label { position: relative; display: block; cursor: pointer; }
+.login-roles input { position: absolute; opacity: 0; }
+.login-roles span { display: block; padding: 10px; text-align: center; font-weight: 600; border: 1px solid var(--gris-borde); border-radius: 8px; }
+.login-roles input:checked + span { background: var(--azul); border-color: var(--azul); color: var(--blanco); }
+.login-roles input:focus-visible + span { outline: 3px solid var(--rojo); outline-offset: 2px; }
