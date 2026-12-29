@@ -65,7 +65,7 @@ export default async function Admin({ searchParams }) {
       <style>{ESTILOS}</style>
       <header>
         <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-          <img src="/icono.png" alt="Logo" style={{ height: 40, width: "auto" }} />
+          <img src="/imagen.png" alt="Logo" style={{ height: 40, width: "auto" }} />
           <h1>Consolidado de nómina</h1>
         </div>
         <nav>
