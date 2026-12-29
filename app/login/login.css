@@ -40,3 +40,13 @@
 .login-roles span { display: block; padding: 10px; text-align: center; font-weight: 600; border: 1px solid var(--gris-borde); border-radius: 8px; }
 .login-roles input:checked + span { background: var(--azul); border-color: var(--azul); color: var(--blanco); }
 .login-roles input:focus-visible + span { outline: 3px solid var(--rojo); outline-offset: 2px; }
+.login-logo {
+  display: block;
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 12px;
+  padding: 8px;
+  object-fit: contain;
+  background: var(--blanco);
+  border-radius: 50%;
+}

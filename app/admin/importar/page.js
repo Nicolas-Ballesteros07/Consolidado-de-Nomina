@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { requireRole } from "@/lib/auth";
 import { sql } from "@/lib/db";
 import { leerExcel } from "@/lib/excel";
+import "./importar.css";
 
 const palabras = (s) => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().split(/\s+/).filter(Boolean);
 
@@ -44,22 +45,37 @@ export default async function Importar({ searchParams }) {
   const { ok, omitidas, otro } = await searchParams;
   const users = await sql`select id, name from users where role = 'empleado' order by name`;
   return (
-    <main>
-      <h1>Importar Excel</h1>
-      <p>Sube el archivo con el número más alto de cada persona.</p>
-      <form action={importar}>
-        <label>Persona
-          <select name="persona" required>
-            <option value="">Selecciona…</option>
-            {users.map((u) => <option key={u.id} value={u.id}>{u.name}</option>)}
-          </select>
-        </label>
-        <label>Archivo<input type="file" name="archivo" accept=".xlsx,.xls,.xlsm" required /></label>
-        <button>Importar</button>
-      </form>
-      {otro && <p role="alert">No se importó nada: el archivo dice “{otro}” y no coincide con la persona elegida.</p>}
-      {ok && <p>Registros importados: {ok}. Filas omitidas por fecha u horario: {omitidas}.</p>}
-      <p><Link href="/admin">Volver al panel</Link></p>
-    </main>
+    <div className="importar">
+      <header>
+        <div className="marca">
+          <img src="/imagen.png" alt="Logo" />
+          <h1>Importar Excel</h1>
+        </div>
+        <Link href="/admin">Volver al panel</Link>
+      </header>
+
+      <main>
+        {otro && <p className="aviso error" role="alert">No se importó nada: el archivo dice “{otro}” y no coincide con la persona elegida.</p>}
+        {ok && (
+          <p className={Number(ok) ? "aviso bien" : "aviso error"} role="status">
+            Registros importados: <strong>{ok}</strong>. Filas omitidas por fecha u horario: <strong>{omitidas}</strong>.
+          </p>
+        )}
+
+        <form action={importar}>
+          <p>Sube el archivo con el número más alto de cada persona.</p>
+          <label>Persona
+            <select name="persona" required>
+              <option value="">Selecciona…</option>
+              {users.map((u) => <option key={u.id} value={u.id}>{u.name}</option>)}
+            </select>
+          </label>
+          <label>Archivo de Excel
+            <input type="file" name="archivo" accept=".xlsx,.xls,.xlsm" required />
+          </label>
+          <button>Importar</button>
+        </form>
+      </main>
+    </div>
   );
 }

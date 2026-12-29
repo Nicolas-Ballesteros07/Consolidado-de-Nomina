@@ -7,7 +7,8 @@ export default async function Login({ searchParams }) {
     <div className="login">
       <div className="login-card">
         <div className="login-head">
-          <h1>Consolidado de actividades</h1>
+          <img className="login-logo" src="/icon.png" alt="Logo" />
+          <h1>Consolidado de Nomina</h1>
           <p>Ingresa con tu cuenta</p>
         </div>
 
