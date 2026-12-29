@@ -43,3 +43,32 @@
 @media (max-width: 480px) {
   .empleado-card { grid-template-columns: 1fr; }
 }
+.empleado .marca { display: flex; align-items: center; gap: 12px; }
+.empleado .marca img { height: 44px; width: auto; padding: 4px; background: var(--blanco); border-radius: 8px; }
+
+.empleado .crear { width: 100%; max-width: 520px; margin: 0 auto; border-top: 4px solid var(--rojo); }
+
+.empleado .carpetas a { border-left: 5px solid var(--azul); transition: border-color 0.2s, box-shadow 0.2s; }
+.empleado .carpetas a:hover { border-left-color: var(--rojo); box-shadow: 0 4px 12px rgb(11 31 58 / 15%); }
+/* Logo sin cuadro blanco */
+.empleado .marca img {
+  height: 48px;
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
+}
+
+/* Botón "← Carpetas" */
+.empleado .empleado-head a {
+  padding: 10px 18px;
+  border: 1px solid var(--blanco);
+  border-radius: 8px;
+  color: var(--blanco);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.empleado .empleado-head a:hover {
+  background: var(--rojo);
+  border-color: var(--rojo);
+}

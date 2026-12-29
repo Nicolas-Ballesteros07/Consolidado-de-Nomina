@@ -2,21 +2,60 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { sql } from "@/lib/db";
 import { requireEmpleado } from "../acceso";
-import { eliminarActividad, guardarActividad } from "../actions";
+import { cerrarCarpeta, eliminarActividad, entrarCarpeta, guardarActividad } from "../actions";
+import { tieneAcceso } from "../clave";
 import { CATEGORIAS, CLIENTES } from "../listas";
 import "../empleado.css";
 
+function Encabezado({ nombre }) {
+  return (
+    <div className="empleado-head">
+      <div className="marca">
+        <img src="/imagen.png" alt="Logo" />
+        <h1>{nombre}</h1>
+      </div>
+      <Link href="/empleado">← Carpetas</Link>
+    </div>
+  );
+}
+
 export default async function Carpeta({ params, searchParams }) {
-  await requireEmpleado();
+  const user = await requireEmpleado();
   const id = Number((await params).id);
   if (!Number.isInteger(id)) notFound();
 
   const hoy = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Bogota" }).format(new Date());
-  const pedida = (await searchParams).fecha;
+  const { fecha: pedida, error } = await searchParams;
   const fecha = /^\d{4}-\d{2}-\d{2}$/.test(pedida ?? "") ? pedida : hoy;
 
-  const [carpeta] = await sql`select nombre from carpetas where id = ${id}`;
+  const [carpeta] = await sql`select nombre, clave_hash is not null as protegida from carpetas where id = ${id}`;
   if (!carpeta) notFound();
+
+  if (!(await tieneAcceso(user.id, id))) {
+    return (
+      <div className="empleado">
+        <Encabezado nombre={carpeta.nombre} />
+        <div className="empleado-content">
+          <form action={entrarCarpeta} className="empleado-card crear">
+            <input type="hidden" name="carpeta" value={id} />
+            <label className="ancho">
+              {carpeta.protegida ? "Clave de la carpeta" : "Crea la clave de tu carpeta (mínimo 6 caracteres)"}
+              <input name="clave" type="password" minLength={carpeta.protegida ? undefined : 6}
+                autoComplete={carpeta.protegida ? "current-password" : "new-password"} required />
+            </label>
+            {!carpeta.protegida && (
+              <label className="ancho">
+                Repite la clave
+                <input name="repetir" type="password" minLength={6} autoComplete="new-password" required />
+              </label>
+            )}
+            {error && <p className="ancho nota" role="alert">{carpeta.protegida ? "Clave incorrecta." : "Las claves no coinciden."}</p>}
+            <button className="ancho">{carpeta.protegida ? "Abrir carpeta" : "Guardar clave y abrir"}</button>
+          </form>
+        </div>
+      </div>
+    );
+  }
 
   const filas = await sql`
     select id, to_char(inicio, 'HH24:MI') as inicio, to_char(fin, 'HH24:MI') as fin,
@@ -30,12 +69,14 @@ export default async function Carpeta({ params, searchParams }) {
 
   return (
     <div className="empleado">
-      <div className="empleado-head">
-        <h1>{carpeta.nombre}</h1>
-        <Link href="/empleado">← Carpetas</Link>
-      </div>
+      <Encabezado nombre={carpeta.nombre} />
 
       <div className="empleado-content">
+        <form action={cerrarCarpeta}>
+          <input type="hidden" name="carpeta" value={id} />
+          <button className="secundario">Cerrar carpeta</button>
+        </form>
+
         <form method="get" className="fecha">
           <label>
             Fecha
