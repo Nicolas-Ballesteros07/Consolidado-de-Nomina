@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { sql } from "@/lib/db";
 import { requireEmpleado } from "../acceso";
-import { cerrarCarpeta, eliminarActividad, entrarCarpeta, guardarActividad } from "../actions";
+import { cerrarCarpeta, eliminarActividad, eliminarCarpeta, entrarCarpeta, guardarActividad } from "../actions";
 import { tieneAcceso } from "../clave";
 import { CATEGORIAS, CLIENTES } from "../listas";
 import "../empleado.css";
@@ -14,7 +14,10 @@ function Encabezado({ nombre }) {
         <img src="/imagen.png" alt="Logo" />
         <h1>{nombre}</h1>
       </div>
-      <Link href="/empleado">← Carpetas</Link>
+      <nav>
+        <Link href="/empleado">← Carpetas</Link>
+        <form action="/api/logout" method="post"><button className="salir">Cerrar sesión</button></form>
+      </nav>
     </div>
   );
 }
@@ -157,6 +160,15 @@ export default async function Carpeta({ params, searchParams }) {
             </tbody>
           </table>
         </div>
+
+        <details className="borrar">
+          <summary>Eliminar esta carpeta</summary>
+          <form action={eliminarCarpeta}>
+            <input type="hidden" name="carpeta" value={id} />
+            <p>Se borran la carpeta y todas sus actividades, también del panel del administrador. No se puede deshacer.</p>
+            <button>Sí, eliminar carpeta</button>
+          </form>
+        </details>
       </div>
     </div>
   );

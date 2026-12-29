@@ -90,3 +90,15 @@ export async function eliminarActividad(form) {
   await sql`delete from actividades where id = ${id} and carpeta_id = ${carpetaId}`;
   revalidatePath(`/empleado/${carpetaId}`);
 }
+
+export async function eliminarCarpeta(form) {
+  const user = await requireEmpleado();
+  const carpetaId = Number(form.get("carpeta"));
+  if (!(await tieneAcceso(user.id, carpetaId))) redirect(`/empleado/${carpetaId}`);
+  await sql.transaction([
+    sql`delete from actividades where carpeta_id = ${carpetaId}`,
+    sql`delete from carpetas where id = ${carpetaId}`,
+  ]);
+  await cerrarCookie(carpetaId);
+  redirect("/empleado");
+}

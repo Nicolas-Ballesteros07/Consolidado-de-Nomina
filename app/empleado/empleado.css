@@ -72,3 +72,8 @@
   background: var(--rojo);
   border-color: var(--rojo);
 }
+.empleado .empleado-head nav { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.empleado .salir { background: var(--rojo); }
+.empleado .borrar summary { cursor: pointer; color: var(--rojo); font-weight: 600; }
+.empleado .borrar form { margin-top: 12px; padding: 16px; background: var(--blanco); border: 1px solid var(--rojo); border-radius: 10px; }
+.empleado .borrar p { margin: 0 0 12px; }

@@ -15,6 +15,7 @@ export default async function Carpetas() {
           <img src="/imagen.png" alt="Logo" />
           <h1>Carpetas de actividades</h1>
         </div>
+        <form action="/api/logout" method="post"><button className="salir">Cerrar sesión</button></form>
       </div>
 
       <div className="empleado-content">
